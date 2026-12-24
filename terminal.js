@@ -9,7 +9,7 @@
   const LINKEDIN = 'https://www.linkedin.com/in/jovan-jovanovic-9579971a2/';
   const MAX_ENTRIES = 80;
   const HISTORY_LIMIT = 50;
-  const CHIPS = ['help', 'whoami', 'skills', 'projects', 'contact', 'kubectl get pods', 'clear', 'exit'];
+  const CHIPS = ['help', 'whoami', 'skills', 'work', 'contact', 'kubectl get pods', 'clear', 'exit'];
 
   /* DOM helpers: strings only ever become text nodes. */
   const el = (tag, className, ...children) => {
@@ -84,26 +84,27 @@
     ['skills', {
       about: 'tools and topics',
       run: () => [
-        line('My day-to-day toolkit', 'dim'),
-        rows([
-          ['containers', 'Docker, Kubernetes, Helm'],
-          ['infra', 'AWS, GCP, Terraform, Ansible'],
-          ['delivery', 'GitHub Actions, GitLab CI/CD'],
-          ['security', 'IAM, Vault, Trivy, Cilium'],
-          ['monitoring', 'Prometheus, Grafana']
-        ]),
+        rows(Array.from(document.querySelectorAll('#skills h3'), heading => [
+          heading.textContent, heading.parentElement.querySelector('.meta').textContent
+        ])),
         links(['Full skills section', '#skills'])
       ]
     }],
-    ['projects', {
-      about: 'selected repositories',
+    ['work', {
+      about: 'client work and responsibilities',
       run: () => [
-        rows([
-          ['k8s-self-hosted', 'home lab: Prometheus and Grafana on Kubernetes'],
-          ['ansible-terraform-ec2', 'infrastructure-as-code exercise: Docker host on AWS'],
-          ['a-sta-sad', 'Android team project for students exploring colleges']
-        ]),
-        links(['Project links', '#projects'], ['GitHub: JocaNijeZmaj', GITHUB])
+        rows(Array.from(document.querySelectorAll('#work summary'), item => [
+          item.querySelector('.idx').textContent, item.querySelector('strong').textContent
+        ])),
+        links(['Explore my work', '#work'], ['Experience', '#experience'])
+      ]
+    }],
+    ['credentials', {
+      about: 'AWS certifications and education',
+      run: () => [
+        ...Array.from(document.querySelectorAll('.cert'), badge =>
+          links(['AWS Certified ' + badge.querySelector('h3').textContent, badge.href])),
+        links(['Certifications and education', '#credentials'])
       ]
     }],
     ['contact', {
