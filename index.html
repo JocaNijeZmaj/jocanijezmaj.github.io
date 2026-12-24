@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jovan Jovanović — DevOps Engineer | AWS & Kubernetes</title>
+<meta name="description" content="DevOps engineer in Niš, Serbia. Explore my work with AWS infrastructure, Kubernetes, cloud security and CI/CD. Available for engineering roles and consulting.">
+<meta name="theme-color" content="#070b0d">
+<link rel="canonical" href="https://jocanijezmaj.github.io/">
+<meta property="og:title" content="Jovan Jovanović · DevOps Engineer">
+<meta property="og:description" content="Cloud infrastructure, Kubernetes and secure delivery pipelines. Engineering work and projects from Niš, Serbia.">
+<meta property="og:image" content="https://jocanijezmaj.github.io/social.png">
+<link rel="icon" href="favicon.svg">
+<link rel="preload" as="font" href="fonts/space-grotesk-latin-wght-normal.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="terminal.css">
+<script defer src="stack.js"></script>
+<script defer src="terminal.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar">
+<a href="#top" class="brand" aria-label="Jovan Jovanović home"><img src="favicon.svg" alt="">jovan<span>@</span>devops</a>
+<nav id="nav" aria-label="Main"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a></nav>
+<a class="btn outline" href="#contact">Get in touch <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+<button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Toggle navigation"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h18M3 17h18"/></svg></button>
+</div></header>
+<main id="main">
+<section class="wrap hero" aria-labelledby="name">
+<div class="intro">
+<div class="available"><span></span>Open to opportunities</div>
+<h1 id="name">Jovan<br>Jovanović<span class="cursor"></span></h1>
+<div class="role"><span>~/</span> DevOps Engineer</div>
+<p>I build and run cloud infrastructure on AWS, from Kubernetes clusters to secure delivery pipelines.</p>
+<div class="actions"><a class="btn primary" href="#work">View my work <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a><button class="btn outline" data-terminal aria-keyshortcuts="/"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="m4 5 7 7-7 7m9 0h8"/></svg> Open terminal <kbd>/</kbd></button></div>
+<div class="social"><a href="https://github.com/JocaNijeZmaj"><img src="icons/github.svg" alt="">GitHub</a><a href="https://www.linkedin.com/in/jovan-jovanovic-9579971a2/"><img src="icons/linkedin.svg" alt="">LinkedIn</a><a href="Jovan-Jovanovic-CV.pdf" download><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download CV</a></div>
+</div>
+<div class="art" aria-hidden="true" id="art"></div>
+</section>
+<div class="tech"><div class="wrap"><div><img src="icons/amazonwebservices.svg" alt="">AWS</div><div><img src="icons/kubernetes.svg" alt="">Kubernetes</div><div><img src="icons/terraform.svg" alt="">Terraform</div><div><img src="icons/docker.svg" alt="">Docker</div><div><img src="icons/linux.svg" alt="">Linux</div><div><img src="icons/githubactions.svg" alt="">GitHub Actions</div></div></div>
+<section class="wrap block" id="work"><div class="tag">~/work</div><h2>Engineering decisions</h2>
+<details open><summary><span class="idx">01</span><strong>Running an IoT platform across AWS accounts</strong><span class="meta">AWS IoT Core / EKS / Kafka</span><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></summary><div class="story"><p>I designed and operated the cloud infrastructure for an IoT platform across three AWS accounts. Two EKS clusters separated development and production. The system used AWS IoT Core for device messages, Amazon MSK for streaming and Keyspaces for storage.</p><p>When a Kafka consumer fell behind, I traced a constraint to the way messages were partitioned. A single partition limited how many consumers could work in parallel. The backlog cleared, and I evaluated splitting traffic by household so independent homes could be processed concurrently while keeping events in order within each home.</p></div></details>
+<details><summary><span class="idx">02</span><strong>Upgrading Kubernetes with stateful workloads</strong><span class="meta">Kubernetes / Helm / EBS</span><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></summary><div class="story"><p>Upgrading an EKS cluster meant coordinating the control plane with CoreDNS, the VPC CNI and kube-proxy. Each handles a different part of how services discover and reach each other.</p><p>I also migrated monitoring and streaming workloads from gp2 to gp3 storage. For ingress, I moved traffic from a Classic Load Balancer to a Network Load Balancer across three availability zones and configured local routing to preserve client IPs.</p></div></details>
+<details><summary><span class="idx">03</span><strong>Scaling CI runners around the working day</strong><span class="meta">GitHub Actions / Docker / Kubernetes</span><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></summary><div class="story"><p>A runner that starts only after a job arrives makes the first build wait. Keeping every runner online overnight would leave idle capacity. I used Actions Runner Controller on Kubernetes to scale self-hosted GitHub Actions runners, with warm capacity scheduled during working hours.</p><p>I maintained workflows for building container images, publishing to Amazon ECR and deploying to ECS and Lambda. For Next.js projects, I set up branch previews with SST and OpenNext so teams could review a change on its own URL.</p></div></details>
+</section>
+<section class="wrap block split" id="experience"><div><div class="tag">~/experience</div><h2>Experience</h2><a class="textlink" href="Jovan-Jovanovic-CV.pdf" download>Download CV <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a></div>
+<div class="timeline"><article><span class="meta">Feb 2023 — Present</span><h3>DevOps Engineer</h3><div class="company">Devolution</div><p>I build and operate cloud platforms, upgrade Kubernetes clusters and respond to incidents. I’ve been the sole DevOps engineer on two client projects and helped onboard and mentor a technical support team. I also implemented controls supporting customers’ SOC 2 efforts.</p></article>
+<article><span class="meta">Nov 2022 — Feb 2023</span><h3>Technical Support Engineer</h3><div class="company">Velsera</div><p>I supported a bioinformatics platform, using SQL and Kibana to investigate issues and Python to automate recurring support tasks.</p></article>
+<article><span class="meta">Aug 2022 — Nov 2022</span><h3>Front-end Intern</h3><div class="company">Seven Bridges</div><p>I worked on an Angular goal-management platform, implementing lazy loading, HTTP interceptors and JWT authentication.</p></article></div></section>
+<section class="wrap block" id="skills"><div class="tag">~/skills</div><h2>Tools I work with</h2>
+<div class="skills"><div><h3>Cloud & Linux</h3><p>AWS · GCP · Linux · EKS · Docker · Kubernetes · Helm</p></div>
+<div><h3>Infrastructure as code</h3><p>Terraform · OpenTofu · CloudFormation · Ansible</p></div>
+<div><h3>Delivery & automation</h3><p>GitHub Actions · GitLab CI/CD · Jenkins · Python · Bash</p></div>
+<div><h3>Cloud security</h3><p>IAM · Vault · Cilium · Trivy · SSO · Network policies</p></div>
+<div><h3>Observability</h3><p>Prometheus · Grafana · Loki · Alertmanager · ELK</p></div>
+<div><h3>Data & messaging</h3><p>Kafka · Amazon MSK · SQS · Redis · SQL · Keyspaces</p></div></div>
+<div class="cert"><img src="icons/amazonwebservices.svg" alt="AWS"><div>AWS Certified DevOps Engineer – Professional</div><div>AWS Certified Solutions Architect</div></div>
+</section>
+<section class="wrap block" id="projects"><div class="tag">~/projects</div><h2>Public projects</h2>
+<div class="projects"><a href="https://github.com/JocaNijeZmaj/k8s-self-hosted"><div><img src="icons/github.svg" alt=""><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></div><h3>Kubernetes monitoring lab</h3><p>Prometheus and Grafana on two Ubuntu nodes, with Helmfile releases and local storage.</p></a>
+<a href="https://github.com/JocaNijeZmaj/ansible-terraform-ec2"><div><img src="icons/github.svg" alt=""><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></div><h3>EC2 provisioning</h3><p>Terraform builds the network and EC2 host. Ansible configures Docker and Compose.</p></a>
+<a href="https://github.com/JocaNijeZmaj/a-sta-sad"><div><img src="icons/github.svg" alt=""><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></div><h3>A šta sad?</h3><p>A team Android project for students exploring colleges, with Kotlin and Firebase emulator tests.</p></a></div>
+<a href="https://github.com/JocaNijeZmaj?tab=repositories" class="textlink">All repositories <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+</section>
+<section id="contact"><div class="wrap block"><div class="tag">~/contact</div><h2>Let’s talk infrastructure.</h2><p>I’m based in Niš, Serbia, and open to remote DevOps roles and consulting projects. Tell me what you’re building or where you’re stuck.</p><div class="actions"><a class="btn primary" href="https://www.linkedin.com/in/jovan-jovanovic-9579971a2/">Connect on LinkedIn <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg></a><a class="btn outline" href="Jovan-Jovanovic-CV.pdf" download>Download CV <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a></div></div></section>
+</main><footer class="wrap"><span>© Jovan Jovanović</span><a href="#top">Back to top <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20V4m7 7-7-7-7 7"/></svg></a></footer>
+</body></html>

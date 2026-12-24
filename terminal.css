@@ -1,0 +1,342 @@
+/* Portfolio terminal. All selectors are scoped to dialog.jt. */
+dialog.jt {
+  --jt-bg: #070c0e;
+  --jt-raised: #0d1518;
+  --jt-line: #1e2d31;
+  --jt-mint: #68ffbd;
+  --jt-text: #d5e2de;
+  --jt-muted: #8a9a98;
+  --jt-amber: #ffcf7a;
+
+  box-sizing: border-box;
+  width: min(760px, calc(100vw - 32px));
+  height: min(620px, calc(100vh - 48px));
+  height: min(620px, calc(100dvh - 48px));
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--jt-line);
+  border-radius: 12px;
+  background: var(--jt-bg);
+  color: var(--jt-text);
+  font: 400 14px/1.65 'IBM Plex Mono', monospace;
+  letter-spacing: 0;
+  font-synthesis: none;
+  text-align: left;
+  text-transform: none;
+  color-scheme: dark;
+  box-shadow: 0 32px 90px rgb(0 0 0 / 65%), 0 0 0 1px rgb(104 255 189 / 6%);
+}
+
+dialog.jt::backdrop {
+  background: rgb(2 5 6 / 76%);
+  backdrop-filter: blur(5px);
+}
+
+dialog.jt[open] { animation: jt-rise 240ms cubic-bezier(.2, .8, .2, 1); }
+dialog.jt[open]::backdrop { animation: jt-fade 240ms ease-out; }
+html:has(dialog.jt[open]) { overflow: hidden; }
+
+dialog.jt *,
+dialog.jt *::before,
+dialog.jt *::after { box-sizing: border-box; }
+
+dialog.jt :is(h2, p, dl, dd) { margin: 0; padding: 0; }
+dialog.jt [hidden] { display: none; }
+
+dialog.jt .jt-window {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+dialog.jt .jt-header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 4px 8px 4px 20px;
+  border-bottom: 1px solid var(--jt-line);
+  background: var(--jt-raised);
+}
+
+dialog.jt .jt-lamp {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--jt-mint);
+  box-shadow: 0 0 10px var(--jt-mint);
+}
+
+dialog.jt .jt-title {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--jt-text);
+  font: 400 13px/1.4 'IBM Plex Mono', monospace;
+  letter-spacing: .01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+dialog.jt .jt-badge {
+  margin-left: auto;
+  color: var(--jt-muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+dialog.jt button {
+  margin: 0;
+  font-family: 'IBM Plex Mono', monospace;
+  letter-spacing: 0;
+  text-transform: none;
+  cursor: pointer;
+  transition: color 150ms, border-color 150ms, background-color 150ms, transform 150ms;
+}
+
+dialog.jt .jt-close {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--jt-muted);
+  font-size: 24px;
+  line-height: 1;
+}
+
+dialog.jt .jt-close:hover { color: var(--jt-mint); background: var(--jt-line); }
+
+dialog.jt .jt-log {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  padding: 18px 20px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+  scrollbar-color: var(--jt-line) transparent;
+}
+
+dialog.jt .jt-entry { animation: jt-line-in 220ms ease-out; }
+dialog.jt .jt-entry + .jt-entry { margin-top: 20px; }
+dialog.jt .jt-entry > * + * { margin-top: 8px; }
+
+dialog.jt .jt-command { padding-left: 10px; border-left: 2px solid var(--jt-mint); }
+dialog.jt .jt-sigil { color: var(--jt-mint); }
+dialog.jt .jt-strong { color: var(--jt-mint); font-size: 20px; letter-spacing: -.04em; }
+dialog.jt .jt-dim { color: var(--jt-muted); font-size: 12.5px; }
+dialog.jt .jt-warn { color: var(--jt-amber); }
+dialog.jt .jt-ok { color: var(--jt-mint); }
+
+dialog.jt .jt-rows {
+  display: grid;
+  grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
+  gap: 4px 24px;
+}
+
+dialog.jt .jt-rows dt { color: var(--jt-mint); }
+dialog.jt .jt-rows dd { color: var(--jt-text); }
+
+dialog.jt .jt-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+}
+
+dialog.jt .jt-link {
+  display: inline-block;
+  padding: 4px 0;
+  color: var(--jt-mint);
+  text-decoration: underline;
+  text-decoration-color: rgb(104 255 189 / 40%);
+  text-underline-offset: 4px;
+}
+
+dialog.jt .jt-link::after { content: ' →'; }
+dialog.jt .jt-link[target='_blank']::after { content: ' ↗'; }
+dialog.jt .jt-link:hover { text-decoration-color: currentColor; }
+
+dialog.jt .jt-scroll { overflow-x: auto; }
+
+dialog.jt .jt-table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+
+dialog.jt .jt-table :is(th, td) {
+  padding: 3px 16px 3px 0;
+  border: 0;
+  text-align: left;
+}
+
+dialog.jt .jt-table th { color: var(--jt-muted); font-size: 11px; font-weight: 400; letter-spacing: .08em; }
+dialog.jt .jt-table tbody tr {
+  animation: jt-line-in 260ms ease-out both;
+  animation-delay: calc(var(--jt-row) * 80ms);
+}
+
+dialog.jt .jt-chips {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 20px;
+  border-top: 1px solid var(--jt-line);
+}
+
+dialog.jt .jt-chip {
+  min-height: 34px;
+  padding: 5px 11px;
+  border: 1px solid var(--jt-line);
+  border-radius: 6px;
+  background: var(--jt-raised);
+  color: var(--jt-muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+dialog.jt .jt-chip:hover {
+  border-color: var(--jt-mint);
+  color: var(--jt-mint);
+  transform: translateY(-1px);
+}
+
+dialog.jt .jt-chip:active { transform: translateY(1px); }
+
+dialog.jt :is(a, button, .jt-log, .jt-scroll):focus-visible {
+  outline: 2px solid var(--jt-mint);
+  outline-offset: 2px;
+}
+
+dialog.jt .jt-log:focus-visible { outline-offset: -3px; }
+
+dialog.jt .jt-form {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 6px 20px;
+  border-top: 1px solid var(--jt-line);
+  background: var(--jt-raised);
+}
+
+dialog.jt .jt-form:focus-within { box-shadow: inset 0 0 0 2px var(--jt-mint); border-radius: 0 0 11px 11px; }
+dialog.jt .jt-prompt { margin: 0; color: var(--jt-mint); font-size: 18px; }
+
+dialog.jt .jt-field {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+/* Input and ghost text share metrics so the suggestion lines up. 16px stops iOS zoom. */
+dialog.jt .jt-input,
+dialog.jt .jt-ghost {
+  display: block;
+  width: 100%;
+  height: 42px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font: 400 16px/42px 'IBM Plex Mono', monospace;
+  letter-spacing: 0;
+  white-space: pre;
+}
+
+dialog.jt .jt-input {
+  position: relative;
+  border-radius: 0;
+  outline: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--jt-text);
+  caret-color: var(--jt-mint);
+}
+
+dialog.jt .jt-ghost {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: var(--jt-muted);
+  opacity: .65;
+  pointer-events: none;
+}
+
+dialog.jt .jt-ghost-typed { visibility: hidden; }
+
+dialog.jt .jt-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  dialog.jt {
+    width: 100%;
+    height: calc(100vh - 12px);
+    height: calc(100dvh - 12px);
+    margin: auto 0 0;
+    border-width: 1px 0 0;
+    border-radius: 14px 14px 0 0;
+    font-size: 13px;
+  }
+
+  dialog.jt .jt-badge { display: none; }
+  dialog.jt .jt-close { margin-left: auto; }
+  dialog.jt .jt-header,
+  dialog.jt .jt-log { padding-left: 14px; }
+  dialog.jt .jt-log { padding-right: 14px; }
+  dialog.jt .jt-rows { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  dialog.jt .jt-rows dd { margin-bottom: 8px; }
+
+  dialog.jt .jt-chips {
+    flex-wrap: nowrap;
+    padding: 10px 14px;
+    overflow-x: auto;
+    scroll-padding-inline: 14px;
+  }
+
+  dialog.jt .jt-chip { flex: none; min-height: 44px; }
+  dialog.jt .jt-form { padding: 6px 14px calc(6px + env(safe-area-inset-bottom)); border-radius: 0; }
+}
+
+@media (max-height: 460px) {
+  dialog.jt { height: calc(100dvh - 8px); }
+  dialog.jt .jt-chips { flex-wrap: nowrap; overflow-x: auto; padding-block: 6px; }
+  dialog.jt .jt-chip { flex: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.jt,
+  dialog.jt::backdrop,
+  dialog.jt * { animation: none !important; transition: none !important; }
+  dialog.jt[open],
+  dialog.jt[open]::backdrop { animation: none; }
+}
+
+@keyframes jt-rise {
+  from { opacity: 0; transform: translateY(14px) scale(.985); }
+}
+
+@keyframes jt-fade {
+  from { opacity: 0; }
+}
+
+@keyframes jt-line-in {
+  from { opacity: 0; transform: translateY(5px); }
+}
